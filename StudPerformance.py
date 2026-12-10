@@ -47,10 +47,10 @@ def num(value):
 df = pd.read_csv("StudentPerformanceFactors.csv")
 
 for col in df.columns:
-    if df[col].dtype == "object":
-        df[col] = df[col].fillna(df[col].mode()[0])
-    else:
+    if pd.api.types.is_numeric_dtype(df[col]):
         df[col] = df[col].fillna(df[col].median())
+    else:
+        df[col] = df[col].fillna(df[col].mode()[0])
 
 df["Performance_Category"] = "Needs Improvement"
 df.loc[df["Exam_Score"] >= 60, "Performance_Category"] = "Good"
